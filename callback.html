@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TikTok connection · Docu Publisher</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header><img src="icon.png" alt=""><a href="./">Docu Publisher</a></header>
+  <div id="ok" style="display:none">
+    <h1>✅ TikTok authorization received</h1>
+    <p>Copy this address and paste it in the Docu Publisher app, then click <b>Terminer la connexion</b>.</p>
+    <div class="url" id="url"></div>
+    <p><button class="btn" id="copy">Copy the address</button> <span id="done" class="muted"></span></p>
+    <p class="muted">This page does not send or store anything: the code stays in your browser.</p>
+  </div>
+  <div id="ko" style="display:none">
+    <h1>Connection not completed</h1>
+    <p id="err" class="muted"></p>
+  </div>
+</main>
+<script>
+  const p = new URLSearchParams(location.search);
+  if (p.get("code")) {
+    document.getElementById("ok").style.display = "block";
+    document.getElementById("url").textContent = location.href;
+    document.getElementById("copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(location.href); document.getElementById("done").textContent = "Copied ✓"; }
+      catch (e) { document.getElementById("done").textContent = "Select the address above and copy it (Ctrl+C)."; }
+    };
+  } else {
+    document.getElementById("ko").style.display = "block";
+    document.getElementById("err").textContent = p.get("error_description") || p.get("error") ||
+      "No authorization code in the address. Start the connection again from the app.";
+  }
+</script>
+</body>
+</html>
